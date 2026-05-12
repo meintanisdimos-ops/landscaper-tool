@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landscaper AI Assistant — Free Tool by ProMedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gd:#1B4332;--gm:#2D6A4F;--ga:#52B788;--gl:#D8F3DC;--gp:#F0FAF4;--w:#fff;--ow:#FAFAF8;--td:#1A1A1A;--tm:#4A4A4A;--mu:#888880;--br:rgba(0,0,0,0.08);--brs:rgba(0,0,0,0.14);--am:#E07B00;--amb:#FFF8EE}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ow);color:var(--td);min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{background:var(--gd);padding:2.5rem 1.25rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;background:rgba(82,183,136,0.1)}
+.badge{display:inline-block;background:rgba(82,183,136,0.15);color:var(--ga);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:100px;border:1px solid rgba(82,183,136,0.25);margin-bottom:1rem}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(1.8rem,7vw,2.6rem);font-weight:700;color:var(--w);line-height:1.15;margin-bottom:.75rem}
+.hero h1 em{font-style:italic;color:var(--ga)}
+.hero p{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.6;max-width:300px;margin:0 auto 1.5rem}
+.hero-cta{display:inline-block;background:var(--ga);color:var(--gd);font-weight:600;font-size:14px;padding:11px 22px;border-radius:100px;text-decoration:none}
+.hero-pow{margin-top:1.2rem;font-size:11px;color:rgba(255,255,255,0.3)}
+.hero-pow a{color:rgba(255,255,255,0.45);text-decoration:none}
+.main{max-width:460px;margin:0 auto;padding:1.25rem 1rem 4rem}
+.ubar{background:var(--w);border:1px solid var(--br);border-radius:12px;padding:9px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.udots{display:flex;gap:5px}
+.udot{width:10px;height:10px;border-radius:50%;background:var(--brs);transition:background .3s}
+.udot.on{background:var(--ga)}
+.utext{font-size:12px;color:var(--mu)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.1rem}
+.tab{background:var(--w);border:1px solid var(--br);border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.tab.on{background:var(--gd);border-color:var(--gd)}
+.ti{font-size:19px;display:block;margin-bottom:3px}
+.tl{font-size:12px;font-weight:600;color:var(--tm);display:block}
+.tab.on .tl{color:var(--w)}
+.panel{display:none;animation:fi .2s ease}
+.panel.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--w);border:1px solid var(--br);border-radius:16px;padding:1.15rem;margin-bottom:10px}
+.ct{font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:var(--gd);margin-bottom:3px}
+.cs{font-size:13px;color:var(--mu);margin-bottom:1rem;line-height:1.5}
+.f{margin-bottom:13px}
+.f label{display:block;font-size:11px;font-weight:600;color:var(--tm);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.f textarea,.f select,.f input{width:100%;padding:10px 12px;border:1px solid var(--brs);border-radius:10px;background:var(--ow);color:var(--td);font-size:14px;font-family:'DM Sans',sans-serif;transition:border-color .15s;-webkit-appearance:none;appearance:none}
+.f textarea{resize:none;line-height:1.6}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.f textarea:focus,.f select:focus,.f input:focus{outline:none;border-color:var(--ga);background:var(--w)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{width:100%;padding:13px;background:var(--gd);color:var(--w);border:none;border-radius:12px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:opacity .15s;display:flex;align-items:center;justify-content:center;gap:7px;-webkit-tap-highlight-color:transparent}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ld{display:none;text-align:center;padding:1.2rem;color:var(--mu);font-size:13px;align-items:center;justify-content:center;gap:6px}
+.dots{display:inline-flex;gap:4px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--ga);animation:pulse 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.res{display:none;background:var(--gp);border:1px solid rgba(45,106,79,.2);border-radius:14px;padding:1rem;margin-top:10px}
+.res.on{display:block;animation:fi .25s ease}
+.rl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gm);margin-bottom:7px}
+.rt{font-size:14px;line-height:1.75;color:var(--td);white-space:pre-wrap}
+.cp{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:8px 14px;background:var(--w);border:1px solid rgba(45,106,79,.25);border-radius:8px;font-size:13px;font-weight:600;color:var(--gm);cursor:pointer;font-family:'DM Sans',sans-serif;width:100%}
+.cp:hover{background:var(--gl)}
+.tip{background:var(--amb);border-left:3px solid var(--am);border-radius:0 8px 8px 0;padding:9px 12px;font-size:12px;color:var(--tm);line-height:1.5;margin-top:9px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:1.25rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.on{opacity:1;pointer-events:all}
+.modal{background:var(--w);border-radius:20px;padding:1.6rem 1.4rem;width:100%;max-width:360px;transform:translateY(20px);transition:transform .25s}
+.overlay.on .modal{transform:translateY(0)}
+.mico{font-size:30px;text-align:center;margin-bottom:.6rem}
+.modal h2{font-family:'Fraunces',serif;font-size:21px;color:var(--gd);text-align:center;margin-bottom:5px}
+.msub{font-size:13px;color:var(--mu);text-align:center;margin-bottom:1.2rem;line-height:1.55}
+.mbtn{width:100%;padding:12px;background:var(--gd);color:var(--w);border:none;border-radius:12px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:4px}
+.mbtn:hover{opacity:.88}
+.mnote{font-size:11px;color:var(--mu);text-align:center;margin-top:9px}
+.merr{font-size:12px;color:#c0392b;text-align:center;margin-top:7px;display:none}
+footer{text-align:center;padding:2rem 1.25rem;background:var(--gd);color:rgba(255,255,255,.45);font-size:13px;line-height:1.7}
+footer a{color:var(--ga);text-decoration:none;font-weight:600}
+.flogo{font-family:'Fraunces',serif;font-size:19px;color:var(--w);margin-bottom:5px;display:block}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Free tool for landscapers</div>
+  <h1>Your AI assistant,<br><em>always in your pocket</em></h1>
+  <p>Quote breakdowns, client replies, objection scripts, and social posts — in seconds.</p>
+  <a href="#tool" class="hero-cta">Try it free →</a>
+  <p class="hero-pow">Built by <a href="https://landscapers-promedia.lovable.app" target="_blank">ProMedia</a> · No signup needed</p>
+</div>
+
+<div class="main" id="tool">
+  <div class="ubar">
+    <div class="udots"><div class="udot" id="ud1"></div><div class="udot" id="ud2"></div><div class="udot" id="ud3"></div></div>
+    <span class="utext" id="utext">3 free uses remaining</span>
+  </div>
+  <div class="tabs">
+    <div class="tab on" onclick="go('quote')"><span class="ti">💰</span><span class="tl">Quote helper</span></div>
+    <div class="tab" onclick="go('reply')"><span class="ti">💬</span><span class="tl">Client reply</span></div>
+    <div class="tab" onclick="go('objection')"><span class="ti">🤝</span><span class="tl">Objection handler</span></div>
+    <div class="tab" onclick="go('social')"><span class="ti">📱</span><span class="tl">Social post</span></div>
+  </div>
+
+  <div id="p-quote" class="panel on">
+    <div class="card">
+      <div class="ct">Quote helper</div>
+      <div class="cs">Get a professional quote breakdown to present to your client.</div>
+      <div class="f"><label>Job type</label>
+        <select id="q-type"><option>Patio installation</option><option>Retaining wall</option><option>Lawn care & maintenance</option><option>Landscape design & install</option><option>Irrigation system</option><option>Outdoor kitchen</option><option>Driveway / walkway</option><option>Tree & shrub removal</option><option>Custom job</option></select>
+      </div>
+      <div class="f"><label>Job details</label><textarea id="q-det" rows="3" placeholder="e.g. 400 sq ft patio, travertine pavers, flat yard, no demo needed..."></textarea></div>
+      <div class="r2">
+        <div class="f"><label>Labor ($/hr)</label><input type="number" id="q-lr" value="65"></div>
+        <div class="f"><label>Hours</label><input type="number" id="q-hr" value="16"></div>
+      </div>
+      <div class="f"><label>Materials ($)</label><input type="number" id="q-mat" value="2000"></div>
+      <button class="btn" onclick="run('quote')">Generate quote →</button>
+    </div>
+    <div class="ld" id="l-quote">Generating<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+    <div class="res" id="r-quote"><div class="rl">Your quote breakdown</div><div class="rt" id="rt-quote"></div><button class="cp" onclick="cp('rt-quote')">📋 Copy</button></div>
+  </div>
+
+  <div id="p-reply" class="panel">
+    <div class="card">
+      <div class="ct">Client reply</div>
+      <div class="cs">Paste any client message — get a ready-to-send reply in seconds.</div>
+      <div class="f"><label>Client message</label><textarea id="r-msg" rows="4" placeholder="e.g. Hey can you do it this weekend? Also can you give me a discount?"></textarea></div>
+      <div class="f"><label>Tone</label><select id="r-tone"><option>Professional & warm</option><option>Firm & direct</option><option>Friendly & casual</option></select></div>
+      <button class="btn" onclick="run('reply')">Write my reply →</button>
+    </div>
+    <div class="ld" id="l-reply">Writing<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+    <div class="res" id="r-reply"><div class="rl">Ready to send</div><div class="rt" id="rt-reply"></div><button class="cp" onclick="cp('rt-reply')">📋 Copy</button></div>
+  </div>
+
+  <div id="p-objection" class="panel">
+    <div class="card">
+      <div class="ct">Objection handler</div>
+      <div class="cs">Get the exact words to say when a client pushes back.</div>
+      <div class="f"><label>What did the client say?</label>
+        <select id="o-type"><option>It's too expensive</option><option>Let me think about it</option><option>I got a cheaper quote</option><option>I'm not ready yet</option><option>Can you do it for less?</option><option>I need to talk to my spouse</option></select>
+      </div>
+      <div class="f"><label>Extra context (optional)</label><textarea id="o-ctx" rows="2" placeholder="e.g. $12k patio, they seemed interested but hesitated at the price..."></textarea></div>
+      <button class="btn" onclick="run('objection')">Tell me what to say →</button>
+      <div class="tip">💡 Use this as a guide — say it naturally in your own words.</div>
+    </div>
+    <div class="ld" id="l-objection">Thinking<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+    <div class="res" id="r-objection"><div class="rl">How to handle it</div><div class="rt" id="rt-objection"></div><button class="cp" onclick="cp('rt-objection')">📋 Copy</button></div>
+  </div>
+
+  <div id="p-social" class="panel">
+    <div class="card">
+      <div class="ct">Social post</div>
+      <div class="cs">Describe a finished job — get a caption ready to post in seconds.</div>
+      <div class="f"><label>Describe the job</label><textarea id="s-job" rows="3" placeholder="e.g. Just finished a travertine patio with a fire pit in Frisco TX, homeowner was thrilled..."></textarea></div>
+      <div class="r2">
+        <div class="f"><label>Platform</label><select id="s-plat"><option>Instagram</option><option>Facebook</option><option>Both</option><option>TikTok</option></select></div>
+        <div class="f"><label>Vibe</label><select id="s-vibe"><option>Professional</option><option>Casual</option><option>Before & after</option></select></div>
+      </div>
+      <button class="btn" onclick="run('social')">Write my post →</button>
+    </div>
+    <div class="ld" id="l-social">Creating<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+    <div class="res" id="r-social"><div class="rl">Ready to post</div><div class="rt" id="rt-social"></div><button class="cp" onclick="cp('rt-social')">📋 Copy</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="gate">
+  <div class="modal">
+    <div class="mico">🌿</div>
+    <h2>Enjoying the tool?</h2>
+    <p class="msub">Enter your details to keep using it free. We'll also send you tips to grow your landscaping business.</p>
+    <div class="f"><label>Business name</label><input type="text" id="g-biz" placeholder="e.g. Green Valley Landscaping"></div>
+    <div class="f"><label>Phone number</label><input type="tel" id="g-ph" placeholder="e.g. (214) 555-0100"></div>
+    <div class="f"><label>Email address</label><input type="email" id="g-em" placeholder="you@yourbusiness.com"></div>
+    <div class="merr" id="g-err">Please fill in all fields to continue.</div>
+    <button class="mbtn" onclick="submitGate()">Continue using the tool →</button>
+    <p class="mnote">No spam. No credit card. 100% free.</p>
+  </div>
+</div>
+
+<footer>
+  <span class="flogo">ProMedia</span>
+  We help landscapers & hardscapers get 10+ projects a month.<br>
+  <a href="https://landscapers-promedia.lovable.app" target="_blank">landscapers-promedia.lovable.app</a><br><br>
+  <a href="tel:+12145843000">+1 214 584 3000</a> · Free tool, no strings attached.
+</footer>
+
+<script>
+var uses=0,unlocked=false,pending=null;
+try{uses=parseInt(sessionStorage.getItem('u')||'0');unlocked=sessionStorage.getItem('ul')==='1';}catch(e){}
+updateBar();
+
+function updateBar(){
+  ['ud1','ud2','ud3'].forEach(function(id,i){
+    var d=document.getElementById(id);
+    if(unlocked){d.classList.add('on');d.style.background='var(--ga)';}
+    else d.classList.toggle('on',i<uses);
+  });
+  var t=document.getElementById('utext');
+  var rem=Math.max(0,3-uses);
+  if(unlocked)t.textContent='✓ Unlimited access unlocked';
+  else t.textContent=rem===0?'Enter your details to continue':rem+' free use'+(rem!==1?'s':'')+' remaining';
+}
+
+function go(tab){
+  var all=['quote','reply','objection','social'];
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('on',all[i]===tab);});
+  all.forEach(function(t){document.getElementById('p-'+t).classList.toggle('on',t===tab);});
+  document.getElementById('tool').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function cp(id){
+  navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){
+    var btn=document.getElementById(id).nextElementSibling;
+    var o=btn.innerText;btn.innerText='✓ Copied!';
+    setTimeout(function(){btn.innerText=o;},2000);
+  });
+}
+
+function checkGate(tool){
+  if(unlocked)return true;
+  if(uses>=3){pending=tool;document.getElementById('gate').classList.add('on');return false;}
+  return true;
+}
+
+function submitGate(){
+  var biz=document.getElementById('g-biz').value.trim();
+  var ph=document.getElementById('g-ph').value.trim();
+  var em=document.getElementById('g-em').value.trim();
+  var err=document.getElementById('g-err');
+  if(!biz||!ph||!em){err.style.display='block';return;}
+  err.style.display='none';
+  unlocked=true;
+  try{sessionStorage.setItem('ul','1');}catch(e){}
+  document.getElementById('gate').classList.remove('on');
+  updateBar();
+  console.log('Lead captured:',{biz:biz,ph:ph,em:em});
+  if(pending){run(pending);pending=null;}
+}
+
+async function callClaude(prompt){
+  var res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:prompt}]})
+  });
+  var data=await res.json();
+  if(data.error)throw new Error(data.error.message);
+  return data.content[0].text;
+}
+
+async function run(tool){
+  if(!checkGate(tool))return;
+  var btn=document.querySelector('#p-'+tool+' .btn');
+  var ld=document.getElementById('l-'+tool);
+  var res=document.getElementById('r-'+tool);
+  var rt=document.getElementById('rt-'+tool);
+  btn.disabled=true;ld.style.display='flex';res.classList.remove('on');
+  var prompt='';
+  if(tool==='quote'){
+    var type=document.getElementById('q-type').value;
+    var det=document.getElementById('q-det').value||'Standard job';
+    var lr=parseFloat(document.getElementById('q-lr').value)||65;
+    var hr=parseFloat(document.getElementById('q-hr').value)||16;
+    var mat=parseFloat(document.getElementById('q-mat').value)||0;
+    var lab=lr*hr;var ovh=Math.round((lab+mat)*0.15);var tot=lab+mat+ovh;
+    prompt='You are an expert landscaping business advisor. Write a professional quote breakdown a landscaper can read to a homeowner. No markdown.\n\nJob: '+type+'\nDetails: '+det+'\nLabor: $'+lr+'/hr x '+hr+' hrs = $'+lab.toFixed(0)+'\nMaterials: $'+mat.toFixed(0)+'\nOverhead & profit 15%: $'+ovh+'\nTOTAL: $'+tot.toFixed(0)+'\n\nInclude: one-line job description, line items, total, estimated timeline, what is included. Under 180 words. Plain text only.';
+  }else if(tool==='reply'){
+    var msg=document.getElementById('r-msg').value.trim();
+    var tone=document.getElementById('r-tone').value;
+    if(!msg){btn.disabled=false;ld.style.display='none';return;}
+    prompt='You are a professional landscaping business communication expert. Write a '+tone.toLowerCase()+' reply for a landscaping business owner. Sound like a real person. Short, clear, professional. Under 100 words. Plain text only, ready to copy and send.\n\nClient message: "'+msg+'"';
+  }else if(tool==='objection'){
+    var obj=document.getElementById('o-type').value;
+    var ctx=document.getElementById('o-ctx').value.trim();
+    prompt='You are a sales coach for landscaping businesses. A homeowner said: "'+obj+'".'+( ctx?' Context: '+ctx:'')+'\n\nRespond with:\nWhat to say: [2-4 natural conversational sentences]\nWhy it works: [1 sentence on psychology]\n\nUnder 150 words. Plain text only.';
+  }else if(tool==='social'){
+    var job=document.getElementById('s-job').value.trim();
+    var plat=document.getElementById('s-plat').value;
+    var vibe=document.getElementById('s-vibe').value;
+    if(!job){btn.disabled=false;ld.style.display='none';return;}
+    prompt='You are a social media expert for landscaping businesses. Write a '+vibe.toLowerCase()+' '+plat+' caption.\n\nJob: '+job+'\n\nRules: authentic not corporate, 6-8 hashtags at end, soft CTA. Under 150 words. Plain text only.';
+  }
+  try{
+    var text=await callClaude(prompt);
+    rt.textContent=text;res.classList.add('on');
+    res.scrollIntoView({behavior:'smooth',block:'nearest'});
+    if(!unlocked){uses++;try{sessionStorage.setItem('u',uses);}catch(e){}updateBar();}
+  }catch(err){
+    rt.textContent='Error: '+err.message+'\n\nNote: This tool requires the site to be deployed on Netlify. It cannot run from a local HTML file due to browser security restrictions (CORS). Please deploy to Netlify to use it.';
+    res.classList.add('on');
+  }
+  btn.disabled=false;ld.style.display='none';
+}
+</script>
+</body>
+</html>
